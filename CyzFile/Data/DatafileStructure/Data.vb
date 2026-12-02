@@ -303,6 +303,22 @@ Namespace Data
                 End Get
             End Property
    
+            ''' <summary>
+            ''' The <see cref="NumberofCountedParticles"/> calculated from the PIC concentration counter values as stored in the
+            ''' datafile, without the correction for the lost counts of the old PIC firmware. Only intended to verify the
+            ''' correction. NaN if no correction was applied (or the instrument has measurement counters).
+            ''' </summary>
+            <Category("Misc"), DisplayName("Particles (counted, uncorrected)"), DescriptionAttribute("Counted particles without the correction for the lost counts of the old PIC concentration counter."), ComponentModel.Browsable(True), CytoSense.Data.DataBase.Attributes.Format("F0")>
+            Public ReadOnly Property RawNumberofCountedParticles As Double
+                Get
+                    Dim picConcentration = sensorLogs.PICConcentration
+                    If MeasurementCounters IsNot Nothing OrElse picConcentration Is Nothing OrElse Not picConcentration.IsCorrected Then
+                        Return Double.NaN
+                    End If
+                    Return ActualMeasureTime * picConcentration.getRawMean()
+                End Get
+            End Property
+
             Private Function GetAutomaticNumberOfCountedParticles() As Int64
                 Dim numDbl As Double = -1
                 If sensorLogs.PICConcentration IsNot Nothing AndAlso sensorLogs.PICConcentration.DataList.Length > 0 Then
@@ -1148,6 +1164,10 @@ Namespace Data
 
             <NonSerialized> Private _lock As Object ' Used to synchronize access to this object.
 
+            ' Corrected values that replace data() for all readers, set after loading a datafile, see SetCorrectedData.
+            ' Not serialized, so a saved file always contains the original (raw) values.
+            <NonSerialized> Private _correctedData() As Double
+
             Public Sub New(t As SensorLogTypes)
                 _sensorType = t
                 _lock = New Object()
@@ -1164,10 +1184,8 @@ Namespace Data
                 Me.New(t)
 
                 If d IsNot Nothing AndAlso d.count > 0 Then
-                    SyncLock d._lock
-                        Dim dat  = d.DataList(d.DataList.Count - 1).data
-                        Dim time = d.DataList(d.DataList.Count - 1).time
-                        add(dat, time)
+                    SyncLock d._lock ' Copy the raw value, a correction is not copied.
+                        add(d.data(d.count - 1), d.d(d.count - 1))
                     End SyncLock
                 End If
 
@@ -1180,14 +1198,19 @@ Namespace Data
             ''' </summary>
             ''' <param name="d"></param>
             ''' <returns></returns>
+            ''' <remarks>Copies the raw values and the correction (if any), so the copy behaves the same as the original.</remarks>
             Public Shared Function Clone(d As DataPointList) As DataPointList
                 Dim result As DataPointList = New DataPointList(d._sensorType)
                 If d.count > 0 Then
                     SyncLock d._lock
-                        For i = 0 To d.count - 1
-                            Dim entry = d.DataList(i)
-                            result.add(entry.data, entry.time)
-                        Next
+                        ReDim result.data(d.count - 1)
+                        ReDim result.d(d.count - 1)
+                        Array.Copy(d.data, result.data, d.count)
+                        Array.Copy(d.d, result.d, d.count)
+                        result.count = d.count
+                        If d._correctedData IsNot Nothing Then
+                            result._correctedData = CType(d._correctedData.Clone(), Double())
+                        End If
                     End SyncLock
                 End If
                 Return result
@@ -1515,6 +1538,7 @@ Namespace Data
             ''' values will be available.</remarks>
             Public Function add(ByVal var As Double, maxChange As Double, count As Integer) As Boolean
                 SyncLock _lock
+                    ThrowIfCorrected_LOCKED()
                     uncheckedValues.Add(var)
                     If uncheckedValues.Count = 1 OrElse checkInputOK_LOCKED(maxChange, count, var) Then
                         add_LOCKED(var, DateTime.Now)
@@ -1552,6 +1576,7 @@ Namespace Data
             ''' <param name="var"></param>
             ''' <param name="time"></param>
             Private Sub add_LOCKED(var As Double, time As DateTime)
+                ThrowIfCorrected_LOCKED()
                 If count < 0 Then
                     ReDim data(20)
                     ReDim d(20)
@@ -1566,11 +1591,86 @@ Namespace Data
                 count += 1
             End Sub
 
+            Private Sub ThrowIfCorrected_LOCKED()
+                If _correctedData IsNot Nothing Then
+                    Throw New InvalidOperationException("Cannot add data to a DataPointList after a correction was applied to it.")
+                End If
+            End Sub
+
+            ''' <summary>
+            ''' The values all readers use: the corrected values if a correction was set, else the raw data.
+            ''' ONLY call this if you have locked Me._lock.
+            ''' </summary>
+            Private Function Values_LOCKED() As Double()
+                Return If(_correctedData, data)
+            End Function
+
+            ''' <summary>
+            ''' Replace the values for all readers by corrected values, the raw values remain available through
+            ''' <see cref="RawDataList"/> and <see cref="getRawMean()"/>. The corrected values are not serialized,
+            ''' so saving the datafile again stores the raw values. After this, adding data throws an exception.
+            ''' </summary>
+            ''' <param name="values">Corrected value for every data point, same length as <see cref="Length"/>.</param>
+            Friend Sub SetCorrectedData(values() As Double)
+                SyncLock _lock
+                    If values Is Nothing OrElse values.Length <> Math.Max(count, 0) Then
+                        Throw New ArgumentException("The number of corrected values must match the number of data points.", NameOf(values))
+                    End If
+                    _correctedData = CType(values.Clone(), Double())
+                    _datapoints = Nothing ' Rebuild the cached DataList with the corrected values.
+                End SyncLock
+            End Sub
+
+            ''' <summary>
+            ''' True if a correction was applied after loading the datafile, see <see cref="RawDataList"/>.
+            ''' </summary>
+            Public ReadOnly Property IsCorrected As Boolean
+                Get
+                    SyncLock _lock
+                        Return _correctedData IsNot Nothing
+                    End SyncLock
+                End Get
+            End Property
+
+            ''' <summary>
+            ''' The data points with the values as stored in the datafile, without a correction. Is the same as
+            ''' <see cref="DataList"/> when <see cref="IsCorrected"/> is False.
+            ''' </summary>
+            Public ReadOnly Property RawDataList As datapoint()
+                Get
+                    SyncLock _lock
+                        Dim result(Math.Max(count, 0) - 1) As datapoint
+                        For i = 0 To count - 1
+                            result(i) = New datapoint(data(i), d(i))
+                        Next
+                        Return result
+                    End SyncLock
+                End Get
+            End Property
+
+            ''' <summary>
+            ''' Mean of the values as stored in the datafile, without a correction, see <see cref="getMean()"/>.
+            ''' </summary>
+            Public Function getRawMean() As Double
+                SyncLock _lock
+                    Return mean(data, count)
+                End SyncLock
+            End Function
+
+            ''' <summary>
+            ''' Mean of the values as stored in the datafile during the specified time interval, without a
+            ''' correction, see <see cref="getMean(DateTime, TimeSpan)"/>.
+            ''' </summary>
+            Public Function getRawMean(ByVal start As DateTime, ByVal t As TimeSpan) As Double
+                SyncLock _lock
+                    Return meanInInterval_LOCKED(data, start, t)
+                End SyncLock
+            End Function
 
             Public Function getLast() As Double
                 SyncLock _lock
                     If count >= 0 Then
-                        Return data(count - 1)
+                        Return Values_LOCKED()(count - 1)
                     Else
                         Return Double.NaN
                     End If
@@ -1614,7 +1714,7 @@ Namespace Data
             <Obsolete("Dangerous reference to internal array, unlocked, etc. Be careful!")>
             Public ReadOnly Property DataArray As Double()
             Get
-                    Return data
+                    Return Values_LOCKED()
             End Get
             End Property
 
@@ -1629,9 +1729,10 @@ Namespace Data
                         If _datapoints.Length = count OrElse count < 0 Then
                             Return _datapoints
                         Else
+                            Dim values = Values_LOCKED()
                             ReDim _datapoints(count - 1)
                             For i = 0 To count - 1
-                                _datapoints(i) = New datapoint(data(i), d(i))
+                                _datapoints(i) = New datapoint(values(i), d(i))
                             Next
                             Return _datapoints
                         End If
@@ -1641,7 +1742,7 @@ Namespace Data
 
             Public Function getMean() As Double
                 SyncLock _lock
-                    Return mean(data, count)
+                    Return mean(Values_LOCKED(), count)
                 End SyncLock
             End Function
 
@@ -1655,17 +1756,21 @@ Namespace Data
             ''' stop there, but I am not sure it is worth the effort.</remarks>
             Public Function getMean(ByVal start As DateTime, ByVal t As TimeSpan) As Double
                 SyncLock _lock
-                    Dim total As Double = 0.0
-                    Dim tmpc As Integer = 0
-                    Dim endTime = start + t
-                    For i = 0 To count - 1
-                        If d(i) > start And d(i) <= endTime Then
-                            total += data(i)
-                            tmpc += 1
-                        End If
-                    Next
-                    Return total / tmpc
+                    Return meanInInterval_LOCKED(Values_LOCKED(), start, t)
                 End SyncLock
+            End Function
+
+            Private Function meanInInterval_LOCKED(values() As Double, ByVal start As DateTime, ByVal t As TimeSpan) As Double
+                Dim total As Double = 0.0
+                Dim tmpc As Integer = 0
+                Dim endTime = start + t
+                For i = 0 To count - 1
+                    If d(i) > start And d(i) <= endTime Then
+                        total += values(i)
+                        tmpc += 1
+                    End If
+                Next
+                Return total / tmpc
             End Function
 
             ''' <summary>
@@ -1677,11 +1782,12 @@ Namespace Data
             Public Function getMean(n As Integer) As Double
                 SyncLock _lock
                     If Not Object.Equals(Nothing, data) Then
+                        Dim values = Values_LOCKED()
                         Dim total As Double
                         Dim numEntries = Math.Min(n-1,count-1)
                         Dim minIndex As Integer = count - numEntries
-                        For i = minIndex To count - 1 
-                            total += data(i)
+                        For i = minIndex To count - 1
+                            total += values(i)
                         Next
                         Return total / numEntries
                     Else
@@ -1760,19 +1866,31 @@ Namespace Data
             ''' The key used to be the culture's long time pattern ("T"), i.e. whole seconds, which silently dropped
             ''' about half of the points of the old PIC concentration counter (one point every 0.546 s). The format is
             ''' fixed to avoid AM/PM and other locale variations, and includes the date so it sorts chronologically,
-            ''' also for measurements that cross midnight.</remarks>
+            ''' also for measurements that cross midnight.
+            ''' When a correction was applied (<see cref="IsCorrected"/>) the value column contains the corrected
+            ''' values, and an extra "(uncorrected)" column contains the values as stored in the datafile, so users can
+            ''' verify the correction.</remarks>
             Public Function getTable() As DataTable
                 Dim dt As New DataTable(_description)
 
-                dt.Columns.Add(New DataColumn(TableTimeColumnName, GetType(System.String)))
-                dt.Columns.Add(New DataColumn(Description & " " & Y_axis, GetType(Single)))
-                dt.PrimaryKey = {dt.Columns(0)}
-
                 SyncLock _lock
+                    Dim corrected = _correctedData IsNot Nothing
+                    dt.Columns.Add(New DataColumn(TableTimeColumnName, GetType(System.String)))
+                    dt.Columns.Add(New DataColumn(Description & " " & Y_axis, GetType(Single)))
+                    If corrected Then
+                        dt.Columns.Add(New DataColumn(Description & " (uncorrected) " & Y_axis, GetType(Single)))
+                    End If
+                    dt.PrimaryKey = {dt.Columns(0)}
+
+                    Dim values = Values_LOCKED()
                     For i = 0 To count - 1
                         Dim key As String = TableTimeKey(d(i))
                         If dt.Rows.Find(key) Is Nothing Then
-                            dt.Rows.Add({key, data(i)})
+                            If corrected Then
+                                dt.Rows.Add({key, values(i), data(i)})
+                            Else
+                                dt.Rows.Add({key, values(i)})
+                            End If
                         End If
                     Next
                 End SyncLock

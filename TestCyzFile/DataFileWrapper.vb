@@ -41,13 +41,13 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestSubSetSmartTriggerAnalyzedVolume()
         Dim dfw = New DataFileWrapper("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz")
-        Assert.AreEqual(469.4161, dfw.analyzedVolume,            0.001)
+        Assert.AreEqual(469.2791, dfw.analyzedVolume,            0.001)
     End Sub
 
     <TestMethod()>
     Public Sub TestSubSetSmartTriggerConcentration()
         Dim dfw = New DataFileWrapper("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz")
-        Assert.AreEqual(34.9114,     dfw.Concentration,             0.001)
+        Assert.AreEqual(34.9216,     dfw.Concentration,             0.001)
     End Sub
 
     <TestMethod()>
@@ -84,7 +84,7 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestSubSetSmartTriggerNumberOfCountedParticles()
         Dim dfw = New DataFileWrapper("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz")
-        Assert.AreEqual(1197382L,  dfw.MeasurementInfo.NumberofCountedParticles )
+        Assert.AreEqual(1197748L,  dfw.MeasurementInfo.NumberofCountedParticles )
     End Sub
 
 
@@ -93,7 +93,7 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestConcentration_NumSmartTriggeredZero()
         Dim dfw = New DataFileWrapper("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz")
-        Assert.AreEqual(144.0875,     dfw.Concentration,             0.001)
+        Assert.AreEqual(144.1005,     dfw.Concentration,             0.001)
     End Sub
 
 
@@ -102,13 +102,13 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestSmartTriggerAnalyzedVolume()
         Dim dfw = New DataFileWrapper("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz")
-        Assert.AreEqual(469.4161, dfw.analyzedVolume,            0.001)
+        Assert.AreEqual(469.2791, dfw.analyzedVolume,            0.001)
     End Sub
 
     <TestMethod()>
     Public Sub TestSmartTriggerConcentration()
         Dim dfw = New DataFileWrapper("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz")
-        Assert.AreEqual(173.7584,     dfw.Concentration,             0.001)
+        Assert.AreEqual(173.8091,     dfw.Concentration,             0.001)
     End Sub
 
     <TestMethod()>
@@ -145,7 +145,7 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestSmartTriggerNumberOfCountedParticles()
         Dim dfw = New DataFileWrapper("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz")
-        Assert.AreEqual(1197382L,  dfw.MeasurementInfo.NumberofCountedParticles )
+        Assert.AreEqual(1197748L,  dfw.MeasurementInfo.NumberofCountedParticles )
     End Sub
 
 
@@ -153,13 +153,13 @@ Imports UnitsNet
     <TestMethod()>
     Public Sub TestReducedAnalyzedVolume()
         Dim dfw = New DataFileWrapper("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz")
-        Assert.AreEqual(23.8877, dfw.analyzedVolume,            0.001)
+        Assert.AreEqual(23.8667, dfw.analyzedVolume,            0.001)
     End Sub
 
     <TestMethod()>
     Public Sub TestReducedConcentration()
         Dim dfw = New DataFileWrapper("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz")
-        Assert.AreEqual(22.3965,     dfw.Concentration,             0.001)
+        Assert.AreEqual(22.4161,     dfw.Concentration,             0.001)
     End Sub
 
     <TestMethod()>
@@ -195,7 +195,7 @@ Assert.AreEqual(36851,  dfw.ReductionInfo.OriginalNumber)
     <TestMethod()>
     Public Sub TestReducedNumberOfCountedParticles()
         Dim dfw = New DataFileWrapper("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz")
-        Assert.AreEqual(92820L,  dfw.MeasurementInfo.NumberofCountedParticles )
+        Assert.AreEqual(92906L,  dfw.MeasurementInfo.NumberofCountedParticles )
     End Sub
 
     ' Non Reduced, Non Smart Trigger File file test
@@ -203,7 +203,7 @@ Assert.AreEqual(36851,  dfw.ReductionInfo.OriginalNumber)
     <TestMethod()>
     Public Sub TestConcentration()
         Dim dfw = New DataFileWrapper("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz")
-        Assert.AreEqual(1542.6795,     dfw.Concentration,             0.001)
+        Assert.AreEqual(1544.0315,     dfw.Concentration,             0.001)
     End Sub
 
     <TestMethod()>
@@ -239,14 +239,14 @@ End Sub
     <TestMethod()>
     Public Sub TestNumberOfCountedParticles()
         Dim dfw = New DataFileWrapper("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz")
-        Assert.AreEqual(92820L,  dfw.MeasurementInfo.NumberofCountedParticles )
+        Assert.AreEqual(92906L,  dfw.MeasurementInfo.NumberofCountedParticles )
     End Sub
 
     <TestMethod()>
     <DataRow("DataFiles/nano_cend16_20 2020-10-06 05u00.cyz",          True, 0.6801,  19.6859, 3481, 100753)>
     <DataRow("DataFiles/nano_cend16_20 2020-10-07 04u00.cyz",          True, 0.5125,  12.4003, 2623,  63465)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz", False,   -1.0,  22.3965,   -1 , 92820)>
-    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",            False,   -1.0, 144.0875,   -1, 868104)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz", False,   -1.0,  22.4161,   -1 , 92906)>
+    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",            False,   -1.0, 144.1005,   -1, 868184)>
     Public Sub TestPreconcentrationConflict( filename As String, expConflict As Boolean, expPreconcentration As Double, expConcentration As Double, expPreParticleCount As Int64, expParticleCount As Int64)
 
         Dim dfw = New DataFileWrapper(filename)
@@ -364,13 +364,13 @@ End Sub
     End Sub
 
     <TestMethod>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           23.8877)>
-    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  88.7891)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           23.8667)>
+    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  88.7803)>
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",     897.6528)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     23.8877)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     23.8667)>
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz", 11.2227)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         469.4162)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      469.4162)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         469.2791)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      469.2791)>
     Public Sub TestAnalyzedVolume( filename As String, exp As Double )
         Dim dfw = New DataFileWrapper(filename)
         Dim act = dfw.analyzedVolume
@@ -379,13 +379,13 @@ End Sub
 
 
     <TestMethod>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1542.6795)>
-    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.7505)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1544.0315)>
+    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.8844)>
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",       51.1701)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                       22.3965)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                       22.4161)>
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz",  461.3874)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                          173.7584)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",        34.9115)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                          173.8091)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",        34.9216)>
     Public Sub TestParticleConcentration( filename As String, exp As Double )
         Dim dfw = New DataFileWrapper(filename)
         Dim act = dfw.Concentration

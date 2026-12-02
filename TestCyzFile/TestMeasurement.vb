@@ -583,26 +583,26 @@ Imports System.Reflection
     <DataRow("DataFiles/1 2011-12-14 13u50.cyz",                                              9.318)>
     <DataRow("DataFiles/1 2011-12-14 13u51.cyz",                                              9.624)>
     <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                                 0)> ' Analyzed is 0, no downloaded particles.
-    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                     1.98)>
+    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                     1.978)>
     <DataRow("DataFiles/1umFLYbeads 2011-02-21 10u51.cyz",                             Double.NaN)>  ' Huh ?!!?!?
-    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                    88.789)>
+    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                    88.780)>
     <DataRow("DataFiles/algjes 2011-01-07 14u59.cyz",                                       12.449)>
     <DataRow("DataFiles/algjes machteld 2010-11-22 11u33.cyz",                         Double.NaN)> ' Huh ?!!?!?
     <DataRow("DataFiles/beads 2010-12-08 15u00.cyz",                                        3.377)>
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",     897.653)>
     <DataRow("DataFiles/beads reservoir measurement 2021-10-04 15h00.cyz",             Double.NaN)> ' Huh ?!!?!? 
     <DataRow("DataFiles/beads1.6u.cyz-2010-06-16 13-10.CYZ",                                0.467)> 
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                            23.888)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                      23.888)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                   314.396)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                              314.396)>
-    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                210.976)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                            23.867)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                      23.867)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                   311.906)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                              311.906)>
+    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                210.957)>
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz",  11.223)>
-    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",               305.354)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         469.416)>
-    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                 1139.273)> 
-    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                     174.171)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      469.416)>
+    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",               296.762)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         469.279)>
+    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                 1139.007)> 
+    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                     167.908)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      469.279)>
     <DataRow("DataFiles/ruistest_1 2023-07-18 14h46_2.cyz",                                0)> ' Huh, 0 is actually correct, no downloaded particles.
     <DataRow("DataFiles/scenedesmus 230410 gemengd in kraanwater 2010-12-03 15u17.cyz",    Double.PositiveInfinity)> ' Huh, was actually infinite, Recorded concentration is 0, which leads to infinite analyzed volume.  Bad datafile, correct code.
     <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                    6.354)>
@@ -651,30 +651,30 @@ Imports System.Reflection
     <TestMethod()>
     <DataRow("DataFiles/1 2011-12-14 13u50.cyz",                                          3143.412)>
     <DataRow("DataFiles/1 2011-12-14 13u51.cyz",                                          2726.299)>
-    <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                              675.119)>
-    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                 15275.359)>
+    <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                              682.731)>
+    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                 15297.788)>
     <DataRow("DataFiles/1umFLYbeads 2011-02-21 10u51.cyz",                                Double.NaN)>
-    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.751)>
+    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.884)>
     <DataRow("DataFiles/algjes 2011-01-07 14u59.cyz",                                      485.003)>
     <DataRow("DataFiles/algjes machteld 2010-11-22 11u33.cyz",                            Double.NaN)> 
     <DataRow("DataFiles/beads 2010-12-08 15u00.cyz",                                      9882.527)>
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",       51.170)>
     <DataRow("DataFiles/beads reservoir measurement 2021-10-04 15h00.cyz",                   0.0)> 
     <DataRow("DataFiles/beads1.6u.cyz-2010-06-16 13-10.CYZ",                              7682.153)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1542.680)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     22.397)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                   22.271)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                              22.271)>
-    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                144.088)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1544.032)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     22.416)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                   22.449)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                              22.449)>
+    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                144.100)>
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz", 461.387)>
-    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                20.026)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         173.758)>
+    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                20.606)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         173.809)>
     <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                    3.104)> 
-    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                      17.833)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",       34.911)>
+    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                      18.498)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",       34.922)>
     <DataRow("DataFiles/ruistest_1 2023-07-18 14h46_2.cyz",                                 0.050)> 
     <DataRow("DataFiles/scenedesmus 230410 gemengd in kraanwater 2010-12-03 15u17.cyz",       0.0)>  
-    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  5232.862)>
+    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  5233.329)>
     Public Sub Test_Concentration( filename As String, expected As Double)
 
         Dim dfw = New DataFileWrapper(filename)
@@ -728,7 +728,7 @@ Imports System.Reflection
     <DataRow("DataFiles/1 2011-12-14 13u50.cyz",                                          2306.754)>
     <DataRow("DataFiles/1 2011-12-14 13u51.cyz",                                          3430.081)>
     <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                               -1.0)> ' No preconcentration measurent
-    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                17463.617)>
+    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                17485.512)>
     <DataRow("DataFiles/1umFLYbeads 2011-02-21 10u51.cyz",                                   0.0)>  ' Preconcentration measurement exists, but is empty. So counts as 0
     <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                     0.0)>  ' Is actually 0, lots of 0 measurements
     <DataRow("DataFiles/algjes 2011-01-07 14u59.cyz",                                       -1.0)>  ' No preconcentration
@@ -737,22 +737,22 @@ Imports System.Reflection
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",       51.170)>
     <DataRow("DataFiles/beads reservoir measurement 2021-10-04 15h00.cyz",                   0.0)> '  Is actually 0
     <DataRow("DataFiles/beads1.6u.cyz-2010-06-16 13-10.CYZ",                                -1.0)> ' No Preconcentration measurement
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                            429.875)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                      429.875)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                     21.551)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                                21.551)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                            431.459)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                      431.459)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                     21.729)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                                21.729)>
     <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                  -1.0)>  ' No Preconcnetration measurement
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz",  550.493)>  
-    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                 17.916)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         1557.981)>
-    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                   133.998)> 
+    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                 18.473)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         1558.498)>
+    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                   134.374)> 
     <DataRow("DataFiles/nano_cend16_20 2020-10-06 05u00.cyz",                                0.680)> 
     <DataRow("DataFiles/nano_cend16_20 2020-10-07 04u00.cyz",                                0.513)> 
-    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                       16.578)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      1557.981)>
+    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                       17.242)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      1558.498)>
     <DataRow("DataFiles/ruistest_1 2023-07-18 14h46_2.cyz",                                  0.049)> 
     <DataRow("DataFiles/scenedesmus 230410 gemengd in kraanwater 2010-12-03 15u17.cyz",      0.0)>   ' Huh, was actually 0, is not actually the preconcentration, but the measurement concentration because of FJ electroncis.
-    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  4971.219)>
+    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  4971.749)>
     Public Sub Test_Preconcentration( filename As String, expected As Double)
 
         Dim dfw = New DataFileWrapper(filename)
@@ -768,32 +768,32 @@ Imports System.Reflection
     <TestMethod()>
     <DataRow("DataFiles/1 2011-12-14 13u50.cyz",                                          3143.412)>
     <DataRow("DataFiles/1 2011-12-14 13u51.cyz",                                          2726.299)>
-    <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                              675.119)>
-    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                15275.359)>
+    <DataRow("DataFiles/1p6um NF beads 2013-04-08 14u56.cyz",                              682.731)>
+    <DataRow("DataFiles/1p6umbeads 2011-05-19 13u06.cyz",                                15297.788)>
     <DataRow("DataFiles/1umFLYbeads 2011-02-21 10u51.cyz",                               Double.NaN)> ' Huh ??
-    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.751)>
+    <DataRow("DataFiles/Algae and beads very fast 2012-02-16 14u35.cyz",                  1359.884)>
     <DataRow("DataFiles/algjes 2011-01-07 14u59.cyz",                                     -1.0)>  ' No centration measurement ?!?!!?
     <DataRow("DataFiles/algjes machteld 2010-11-22 11u33.cyz",                            Double.NaN)> ' Huh ??
     <DataRow("DataFiles/beads 2010-12-08 15u00.cyz",                                      9882.527)>
     <DataRow("DataFiles/beads Measurement - Medium sensitivity 2019-08-20 15h50.cyz",       51.170)>
     <DataRow("DataFiles/beads reservoir measurement 2021-10-04 15h00.cyz",                   0.0)> ' Is actually 0
     <DataRow("DataFiles/beads1.6u.cyz-2010-06-16 13-10.CYZ",                                -1.0)> ' No concentration available ???
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1542.680)>
-    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     1542.680)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                     22.271)>
-    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                                22.271)>
-    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                 144.088)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50.cyz",                           1544.032)>
+    <DataRow("DataFiles/BeadsCalibration 2017-02-08 13h50_Beads.cyz",                     1544.032)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10.cyz",                                     22.449)>
+    <DataRow("DataFiles/BerreIIF 2011-09-26 17u10_orig.cyz",                                22.449)>
+    <DataRow("DataFiles/d0_a1_run_3 2011-06-11 09u28.cyz",                                 144.100)>
     <DataRow("DataFiles/dsc sea water  sch haven oud 2019-12-20 11h38_All No Images.cyz",  550.493)>
-    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                 20.026)>
-    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         1671.594)>
-    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                   854.826)> 
+    <DataRow("DataFiles/FunctionalTest_measurement#1 2019-01-22 08h52.cyz",                 20.606)>
+    <DataRow("DataFiles/LW_2017_protocol_1 2017-04-20 12h00.cyz",                         1672.082)>
+    <DataRow("DataFiles/Maaswater gevoeliger 256K 2012-10-10 12u03.cyz",                   855.026)> 
     <DataRow("DataFiles/nano_cend16_20 2020-10-06 05u00.cyz",                               19.686)> 
     <DataRow("DataFiles/nano_cend16_20 2020-10-07 04u00.cyz",                               12.400)> 
-    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                       17.833)>
-    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      1671.594)>
+    <DataRow("DataFiles/pollen 2011-05-19 16u19.cyz",                                       18.498)>
+    <DataRow("DataFiles/profiles_LW_2017_protocol_1 2017-04-20 12h00_New Set 2.cyz",      1672.082)>
     <DataRow("DataFiles/ruistest_1 2023-07-18 14h46_2.cyz",                                  0.050)> 
     <DataRow("DataFiles/scenedesmus 230410 gemengd in kraanwater 2010-12-03 15u17.cyz",      0.0)> ' Huh i sactually 0
-    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  5232.862)>
+    <DataRow("DataFiles/Segmented 2014-09-30 15u13.cyz",                                  5233.329)>
     Public Sub Test_MeasurementConcentration( filename As String, expected As Double)
 
         Dim dfw = New DataFileWrapper(filename)
