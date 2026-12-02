@@ -1210,7 +1210,7 @@ Namespace Data
                         Case SensorLogTypes.Unknown
                             Return _xString
                         Case Else
-                            Return "Time [s]" 'this seems to be the only option... 
+                            Return TableTimeColumnName
                     End Select
                 End Get
             End Property
@@ -1753,24 +1753,48 @@ Namespace Data
             ''' Returns a formatted table of data points
             ''' </summary>
             ''' <returns></returns>
-            ''' <remarks></remarks>
+            ''' <remarks>The first column is the time, formatted with <see cref="TableTimeFormat"/>. It is the
+            ''' primary key that the auxiliary sensor export uses to merge the tables of all sensors, so its name is
+            ''' always <see cref="TableTimeColumnName"/>, not <see cref="X_axis"/> (old files with an unknown sensor
+            ''' type have a serialized "Time [s]" there). Points that fall in the same tenth of a second are skipped.
+            ''' The key used to be the culture's long time pattern ("T"), i.e. whole seconds, which silently dropped
+            ''' about half of the points of the old PIC concentration counter (one point every 0.546 s). The format is
+            ''' fixed to avoid AM/PM and other locale variations, and includes the date so it sorts chronologically,
+            ''' also for measurements that cross midnight.</remarks>
             Public Function getTable() As DataTable
                 Dim dt As New DataTable(_description)
 
-                dt.Columns.Add(New DataColumn(X_axis, GetType(System.String)))
+                dt.Columns.Add(New DataColumn(TableTimeColumnName, GetType(System.String)))
                 dt.Columns.Add(New DataColumn(Description & " " & Y_axis, GetType(Single)))
                 dt.PrimaryKey = {dt.Columns(0)}
 
                 SyncLock _lock
-                    Dim res(count) As Double
-                    Dim tmpc As Integer = 0
                     For i = 0 To count - 1
-                        If Object.Equals(dt.Rows.Find(d(i).GetDateTimeFormats(CChar("T"))(0)), Nothing) Then
-                            dt.Rows.Add({d(i).GetDateTimeFormats(CChar("T"))(0), data(i)})
+                        Dim key As String = TableTimeKey(d(i))
+                        If dt.Rows.Find(key) Is Nothing Then
+                            dt.Rows.Add({key, data(i)})
                         End If
                     Next
                 End SyncLock
                 Return dt
+            End Function
+
+            ''' <summary>
+            ''' Fixed, culture independent format of the time column (the key column) in <see cref="getTable"/>.
+            ''' Sorting the strings ordinally gives chronological order.
+            ''' </summary>
+            Public Const TableTimeFormat As String = "yyyy-MM-dd HH:mm:ss.f"
+
+            ''' <summary>
+            ''' Name of the time column (the key column) in <see cref="getTable"/>.
+            ''' </summary>
+            Public Const TableTimeColumnName As String = "Date and time"
+
+            ''' <summary>
+            ''' Formats a time the way it is used as key in the time column of <see cref="getTable"/>.
+            ''' </summary>
+            Private Shared Function TableTimeKey(time As DateTime) As String
+                Return time.ToString(TableTimeFormat, Globalization.CultureInfo.InvariantCulture)
             End Function
 
             Private Shared Function mean(ByRef data() As Double, ByVal length As Integer) As Double
