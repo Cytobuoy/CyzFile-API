@@ -10,9 +10,10 @@ Namespace Concentration
     ''' periods (100 * 65536 / 12 MHz = 0.546133 s). At the end of each window the interrupt handler resets the counter
     ''' with WriteTimer1(0), and after a write Timer1 needs a falling edge before it counts the next rising edge.
     ''' As a result the first pulse of every window that contains at least one pulse is lost. (Confirmed with a pulse
-    ''' generator from 1 to 1000 Hz.) The PC divides the count by 0.546 s and stores that as particles/s.
+    ''' generator from 1 to 1000 Hz.) The PC divides the count by a window time and stores that as particles/s. Older
+    ''' PC software uses 0.546 s, newer may use the actual window time, see <see cref="StoredWindowTimes"/>.
     '''
-    ''' Per window we reconstruct the count k = value * 0.546 and correct it:
+    ''' Per window we reconstruct the count k = value * stored window time and correct it:
     ''' - k > 0: the true count is k + 1.
     ''' - k = 0: the true count was 0 or 1, we cannot know which. For Poisson arrivals with mean mu per window the
     '''   expected true count given an observed 0 is mu / (1 + mu). mu is estimated from the mean observed count m of
@@ -35,11 +36,20 @@ Namespace Concentration
         Private Sub New()
         End Sub
 
-        ''' <summary>The window time the PC software used to convert the count to particles/s.</summary>
+        ''' <summary>The window time older PC software used to convert the count to particles/s.</summary>
         Public Const PcWindowTime As Double = 0.546
 
         ''' <summary>The actual window time of the PIC counter: 100 Timer2 periods of 65536 / 12 MHz.</summary>
         Public Const ActualWindowTime As Double = 100.0 * 65536.0 / 12000000.0
+
+        ''' <summary>
+        ''' The window times the PC software may have used to convert the count to particles/s, in the order they are
+        ''' tried: the old 0.546 s, the exact actual window time, and the actual window time rounded to 0.546133 s.
+        ''' A list must be whole counts for one of them. For a count k >= 1 at most one of 0.546 and the actual window
+        ''' time can match (they differ 2.4E-4 relative, the tolerance is 1E-6), so the detection is unambiguous.
+        ''' The last two give the same counts.
+        ''' </summary>
+        Public Shared ReadOnly StoredWindowTimes As IReadOnlyList(Of Double) = Array.AsReadOnly({PcWindowTime, ActualWindowTime, 0.546133})
 
         ''' <summary>
         ''' Minimum number of windows before and after a zero window used to estimate the local particle rate.
@@ -62,7 +72,7 @@ Namespace Concentration
         ''' </summary>
         Public Const MaxWindowGap As Double = 3 * ActualWindowTime
 
-        ''' <summary>Maximum distance of value * 0.546 to an integer, to recognize the old PIC counter values.</summary>
+        ''' <summary>Maximum distance of value * window time to an integer, to recognize the PIC counter values.</summary>
         Private Const IntegerTolerance As Double = 0.000001
 
         ''' <summary>
@@ -118,41 +128,47 @@ Namespace Concentration
             End If
             Dim points = list.RawDataList
             Dim rates = points.Select(Function(p) p.data).ToArray()
-            VerifyPicCounterRates(rates)
-            list.SetCorrectedData(CorrectRates(rates, points.Select(Function(p) p.time).ToArray()))
+            Dim storedWindowTime = VerifyPicCounterRates(rates)
+            list.SetCorrectedData(CorrectRates(rates, points.Select(Function(p) p.time).ToArray(), storedWindowTime))
         End Sub
 
         ''' <summary>
-        ''' Checks that all rates are whole counts per <see cref="PcWindowTime"/>, as the affected firmware and PC
-        ''' software store them. After the instrument and firmware checks anything else means something is seriously
-        ''' wrong, we cannot correct such data and do not want to silently use it uncorrected.
+        ''' Checks that all rates are whole counts per one of the <see cref="StoredWindowTimes"/>, as the affected
+        ''' firmware and PC software store them, and returns that window time. After the instrument and firmware checks
+        ''' anything else means something is seriously wrong, we cannot correct such data and do not want to silently
+        ''' use it uncorrected.
         ''' </summary>
-        ''' <exception cref="IO.InvalidDataException">A rate is not a whole count per window.</exception>
-        Friend Shared Sub VerifyPicCounterRates(rates() As Double)
-            For i = 0 To rates.Length - 1
-                If Not IsPicCounterRate(rates(i)) Then
-                    Throw New IO.InvalidDataException(String.Format(Globalization.CultureInfo.InvariantCulture,
-                        "PIC concentration value {0} at index {1} is not a whole count per {2} s window, the concentration of this datafile cannot be corrected.",
-                        rates(i), i, PcWindowTime))
+        ''' <returns>The first window time for which all rates are whole counts.</returns>
+        ''' <exception cref="IO.InvalidDataException">The rates are not whole counts per window for any of the window times.</exception>
+        Friend Shared Function VerifyPicCounterRates(rates() As Double) As Double
+            For Each windowTime In StoredWindowTimes
+                If rates.All(Function(r) IsPicCounterRate(r, windowTime)) Then
+                    Return windowTime
                 End If
             Next
-        End Sub
+            Dim index = Array.FindIndex(rates, Function(r) Not IsPicCounterRate(r, PcWindowTime))
+            Throw New IO.InvalidDataException(String.Format(Globalization.CultureInfo.InvariantCulture,
+                "PIC concentration values are not whole counts per window for any of the window times {0} s (first mismatch for {1} s: value {2} at index {3}), the concentration of this datafile cannot be corrected.",
+                String.Join(", ", StoredWindowTimes.Select(Function(w) w.ToString("R", Globalization.CultureInfo.InvariantCulture))),
+                PcWindowTime, rates(index), index))
+        End Function
 
         ''' <summary>
-        ''' True if the rate is a whole number of counts per <see cref="PcWindowTime"/>, as stored by the PC software.
+        ''' True if the rate is a whole number of counts per <paramref name="windowTime"/>, as stored by the PC software.
         ''' </summary>
-        Private Shared Function IsPicCounterRate(rate As Double) As Boolean
-            Dim counts = rate * PcWindowTime
+        Private Shared Function IsPicCounterRate(rate As Double, windowTime As Double) As Boolean
+            Dim counts = rate * windowTime
             Return counts >= 0 AndAlso Math.Abs(counts - Math.Round(counts)) < IntegerTolerance
         End Function
 
         ''' <summary>
-        ''' Corrects a series of stored PIC counter rates (particles/s, count / 0.546), see the class remarks.
+        ''' Corrects a series of stored PIC counter rates (particles/s, count / stored window time), see the class remarks.
         ''' </summary>
         ''' <param name="rates">The stored rates, one per counter window.</param>
         ''' <param name="times">The time of every window, used to detect gaps in the series.</param>
+        ''' <param name="storedWindowTime">The window time the PC software divided the count by, see <see cref="VerifyPicCounterRates"/>.</param>
         ''' <returns>The corrected rates in particles/s.</returns>
-        Public Shared Function CorrectRates(rates() As Double, times() As DateTime) As Double()
+        Public Shared Function CorrectRates(rates() As Double, times() As DateTime, Optional storedWindowTime As Double = PcWindowTime) As Double()
             If rates.Length <> times.Length Then
                 Throw New ArgumentException("rates and times must have the same length.")
             End If
@@ -160,7 +176,7 @@ Namespace Concentration
             Dim counts(n - 1) As Double
             Dim segmentStart(n - 1) As Integer
             For i = 0 To n - 1
-                counts(i) = Math.Round(rates(i) * PcWindowTime)
+                counts(i) = Math.Round(rates(i) * storedWindowTime)
                 If i > 0 AndAlso (times(i) - times(i - 1)).TotalSeconds <= MaxWindowGap Then
                     segmentStart(i) = segmentStart(i - 1)
                 Else

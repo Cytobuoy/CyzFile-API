@@ -41,12 +41,40 @@ Imports CytoSense.Data
     End Sub
 
     <TestMethod()> Public Sub VerifyPicCounterRatesAcceptsWholeCounts()
-        PicConcentrationCorrection.VerifyPicCounterRates(StoredRates(0, 1, 2, 3000))
+        Assert.AreEqual(0.546, PicConcentrationCorrection.VerifyPicCounterRates(StoredRates(0, 1, 2, 3000)))
+    End Sub
+
+    <TestMethod()>
+    <DataRow(0.546)>
+    <DataRow(0.546133)>
+    <DataRow(100.0 * 65536.0 / 12000000.0)>
+    Public Sub VerifyPicCounterRatesDetectsWindowTime(windowTime As Double)
+        Dim rates = {0, 1, 2, 3000, 65535}.Select(Function(c) c / windowTime).ToArray()
+        Dim detected = PicConcentrationCorrection.VerifyPicCounterRates(rates)
+        ' 0.546133 and the exact window time give the same counts, either one may be detected for both.
+        Assert.AreEqual(windowTime, detected, 0.000001)
     End Sub
 
     <TestMethod()> Public Sub VerifyPicCounterRatesThrowsOnOtherValues()
         ExceptionAssert.Throws(Of IO.InvalidDataException)(Sub() PicConcentrationCorrection.VerifyPicCounterRates({0.0, 1 / 0.546, 1.5}), Nothing)
         ExceptionAssert.Throws(Of IO.InvalidDataException)(Sub() PicConcentrationCorrection.VerifyPicCounterRates({-1 / 0.546}), Nothing)
+    End Sub
+
+    <TestMethod()> Public Sub VerifyPicCounterRatesThrowsOnMixedWindowTimes()
+        ExceptionAssert.Throws(Of IO.InvalidDataException)(Sub() PicConcentrationCorrection.VerifyPicCounterRates({1 / 0.546, 1 / 0.546133}), Nothing)
+    End Sub
+
+    <TestMethod()>
+    <DataRow(0.546)>
+    <DataRow(0.546133)>
+    <DataRow(100.0 * 65536.0 / 12000000.0)>
+    Public Sub CorrectRatesUsesStoredWindowTime(windowTime As Double)
+        Dim rates = {1, 5, 3000, 6000}.Select(Function(c) c / windowTime).ToArray()
+        Dim result = PicConcentrationCorrection.CorrectRates(rates, WindowTimes(4), PicConcentrationCorrection.VerifyPicCounterRates(rates))
+        Assert.AreEqual(2 / T, result(0), 0.000001)
+        Assert.AreEqual(6 / T, result(1), 0.000001)
+        Assert.AreEqual(3001 / T, result(2), 0.000001)
+        Assert.AreEqual(6001 / T, result(3), 0.000001)
     End Sub
 
     <TestMethod()> Public Sub NonZeroWindowsGetOneExtraCount()
